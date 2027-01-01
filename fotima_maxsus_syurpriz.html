@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8dce8"><title>Fotima opa uchun syurpriz</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:18px;display:grid;place-items:center;font-family:system-ui,sans-serif;color:#54283f;background:linear-gradient(145deg,#fff8fb,#f8dce8,#fcefe5)}
+main{width:min(100%,480px);background:#ffffffed;border:1px solid #f1c6d8;border-radius:28px;padding:25px 21px;box-shadow:0 18px 55px #9b3d641c;text-align:center}
+.tag{font-size:.75rem;letter-spacing:.1em;color:#b63e70;font-weight:800}h1{font-size:2.2rem;line-height:1.1}p{line-height:1.65}.gift{font-size:5rem;display:block;animation:bob 2.5s infinite}
+button{font:inherit;font-weight:750;border:0;border-radius:999px;padding:13px 17px;cursor:pointer;width:100%;margin-top:8px}.primary{background:#b63e70;color:white}.secondary,.choice{background:#fff0f6;color:#54283f;border:1px solid #efbfd2}
+.panel{margin-top:16px;padding:18px;background:#fffaf6;border:1px dashed #e8a9c1;border-radius:20px;text-align:left}.panel h2{text-align:center}.hidden{display:none}.center{text-align:center}.small{font-size:.88rem;color:#8b6378}.choices{display:grid;gap:8px}.heart{text-align:center;font-size:1.5rem}@keyframes bob{50%{transform:translateY(-7px) rotate(2deg)}}
+</style><main>
+<div class="tag">MAXFIY TOPSHIRIQ · FAQAT FOTIMA OPA UCHUN 💌</div>
+<h1>Fotima opa,<br>sizga sovg‘am bor! 🎁</h1>
+<p>Bu oddiy tabrik emas. Ichida hazil ham bor, mehr ham bor… Xullas, ochmasangiz bo‘lmaydi. 😂💗</p>
+<span class="gift">🎁</span><p><b>Maxfiy sovg‘ani ochishga tayyormisiz?</b><br><span class="small">Ogohlantirish: kulib yuborishingiz mumkin 😄</span></p>
+<button class="primary" id="start">Ha, ochamiz! ✨</button>
+<section class="panel hidden" id="quiz"><h2>To‘xtang! Bitta muhim savol 😌</h2><p class="center">Sizningcha, sovg‘aning ichida nima bor?</p><div class="choices">
+<button class="choice" data-a="1">💎 Olmos va million so‘m!</button><button class="choice" data-a="2">🍰 Shirinliklar va sovg‘alar!</button><button class="choice" data-a="3">💗 Mehr, kulgi va ozgina sho‘xlik!</button></div><p class="small center">Maslahat: uchinchi javobga yaqinroq… 👀</p></section>
+<section class="panel hidden" id="joke"><h2 class="center">Ta-daaam! Sovg‘a ochildi! 🎉</h2><p id="joketext">Mukofotingiz: 365 kunlik quvonch, sog‘lik, omad va chiroyli lahzalar!</p><p>Yangi yilda hamyoningiz doim semiz, tashvishlaringiz esa keraksiz bildirishnomalardek tez yo‘qolsin. 😂💸</p><p class="center"><b>Ammo eng katta sovg‘a hali oldinda…</b></p><button class="primary" id="next">Oxirgi sirni ochish ❤️</button></section>
+<section class="panel hidden" id="heart"><h2>Endi hazil bir chetda… 🥹</h2><p>Fotima opa, yangi yilingiz muborak bo‘lsin! 💗 Yangi yil sizga sog‘lik, xotirjamlik, baraka va ko‘nglingizdagi eng chiroyli orzularingizni olib kelsin.</p><p>Har doim yuzingizdan tabassum arimasin, ko‘nglingizni hech kim og‘ritmasin va yoningizda sizni chin dildan qadrlaydigan insonlar ko‘p bo‘lsin.</p><p>Bu kichkina sovg‘ani sizni xursand qilish uchun tayyorladim. Sizga faqat eng yaxshi tilaklar! 🫶</p><div class="heart">💗 ✨ 💗</div><p class="center"><b>Siz uchun — mehr bilan. 💌</b></p><button class="secondary" id="again">Yana bir bor ko‘rish ↻</button></section>
+<p class="small">Kichkina sahifa, katta mehr. ✨</p></main>
+<script>
+const $=x=>document.getElementById(x),show=x=>$(x).classList.remove('hidden'),hide=x=>$(x).classList.add('hidden');
+$('start').onclick=()=>{hide('start');show('quiz')};
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{let n=b.dataset.a;$('joketext').textContent=n==='1'?'Voy opa, tasavvuringiz zo‘r! 😂 Millionlar hozircha ertakda, lekin sizga millionta yaxshi tilak!':n==='2'?'Shirinliklar ham yomon emas! Bugungi sovg‘a kaloriyasiz: faqat kulgi va mehr. 😂💗':'To‘ppa-to‘g‘ri! Sovg‘aning siri — mehr, kulgi va ozgina sho‘xlik! 💗';hide('quiz');show('joke')});
+$('next').onclick=()=>{show('heart');hide('next')};
+$('again').onclick=()=>{['quiz','joke','heart'].forEach(hide);show('start');show('next')};
+</script></html>
